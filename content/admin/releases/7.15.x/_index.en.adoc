@@ -35,7 +35,7 @@ A new configuration option `disable_v4_api_query_where` has been added. This opt
 ==== icon:lock[] Security
 
 * CVE: https://nvd.nist.gov/vuln/detail/CVE-2026-61648[CVE-2026-61648: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/GHSA-pqq6-v2mj-hrm2[GitHub Advisory] | Reporter: Nguy Minh Tuan (@minhtuanact) of Sun* Cyber Security Research Team
-* CVE: https://nvd.nist.gov/vuln/detail/CVE-2026-61649[CVE-2026-61649: SSRF Vulnerability] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/GHSA-r665-27q3-wvg8[GitHub Advisory] | Reporter: morimori-dev
+* CVE: https://nvd.nist.gov/vuln/detail/CVE-2026-61649[CVE-2026-61649: SSRF Vulnerability] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/GHSA-r665-27q3-wvg8[GitHub Advisory] | Reporter: Nozomu Sasaki (@morimori-dev)
 * CVE: https://nvd.nist.gov/vuln/detail/CVE-2026-61650[CVE-2026-61650: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/GHSA-qmh9-m7g7-pxxp[GitHub Advisory] | Reporter: larlarua
 * CVE: https://nvd.nist.gov/vuln/detail/CVE-2026-61651[CVE-2026-61651: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/GHSA-7cj5-pc2f-9xgv[GitHub Advisory] | Reporter: Security Researcher Ahmed Mosaa
 * CVE: https://nvd.nist.gov/vuln/detail/CVE-2026-61653[CVE-2026-61653: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/GHSA-5m7h-v4v6-2r8h[GitHub Advisory] | Reporter: Nguy Minh Tuan (@minhtuanact) of Sun* Cyber Security Research Team
@@ -62,10 +62,10 @@ A new configuration option `disable_v4_api_query_where` has been added. This opt
 * CVE: https://nvd.nist.gov/vuln/detail/CVE-2026-100358[CVE-2026-100358: RCE Vulnerability] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/GHSA-4773-c8fh-3rww[GitHub Advisory] | Reporter: MichaelPasternak1337
 * CVE: https://nvd.nist.gov/vuln/detail/CVE-2026-100359[CVE-2026-100359: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/GHSA-22rh-qc6x-cvgw[GitHub Advisory] | Reporter: Security Researcher Ahmed Mosaa
 * CVE: https://nvd.nist.gov/vuln/detail/CVE-2026-100363[CVE-2026-100363: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/GHSA-rxx9-4rg7-c3qp[GitHub Advisory] | Reporter: voraci0us
-* CVE: https://nvd.nist.gov/vuln/detail/CVE-2026-100364[CVE-2026-100364: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/GHSA-8rjm-vpj3-hch8[GitHub Advisory] | Reporter: usmonkhudoyorov
-* CVE: https://nvd.nist.gov/vuln/detail/CVE-2026-100361[CVE-2026-100361: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/GHSA-jhhh-64wx-fj9c[GitHub Advisory] | Reporter: adilkhan7546
+* CVE: https://nvd.nist.gov/vuln/detail/CVE-2026-100364[CVE-2026-100364: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/GHSA-8rjm-vpj3-hch8[GitHub Advisory] | Reporter: Usmon Khudoyorov
+* CVE: https://nvd.nist.gov/vuln/detail/CVE-2026-100361[CVE-2026-100361: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/GHSA-jhhh-64wx-fj9c[GitHub Advisory] | Reporter: Adil Khan
 * CVE: https://nvd.nist.gov/vuln/detail/CVE-2026-100362[CVE-2026-100362: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/GHSA-rc46-hjjp-4jv5[GitHub Advisory] | Reporter: MichaelPasternak1337
-* CVE: https://nvd.nist.gov/vuln/detail/CVE-2026-100360[CVE-2026-100360: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/GHSA-6jf7-hh5p-8fcm[GitHub Advisory] | Reporter: TA-MU-TA
+* CVE: https://nvd.nist.gov/vuln/detail/CVE-2026-100360[CVE-2026-100360: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/GHSA-6jf7-hh5p-8fcm[GitHub Advisory] | Reporter: @TA-MU-TA (LXY) and @eric-owo
 
 ==== icon:bug[] Bug Fixes
 
@@ -74,6 +74,7 @@ A new configuration option `disable_v4_api_query_where` has been added. This opt
 * https://github.com/SuiteCRM/SuiteCRM/pull/10478[PR #10478] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10477[#10477]: Do not exclude email sends from the message queue without filtering by campaign
 * https://github.com/SuiteCRM/SuiteCRM/pull/10822[PR #10822] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/8289[#8289]: Fix Import data for floating point fields wrongly saved
 * https://github.com/SuiteCRM/SuiteCRM/pull/10823[PR #10823] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/8951[#8951]: Fix rich text field validation
+* https://github.com/SuiteCRM/SuiteCRM/pull/10824[PR #10824] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10756[#10756]: Email from address set to a random email address
 * https://github.com/SuiteCRM/SuiteCRM/pull/10501[PR #10501] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10499[#10499]: Error when importing in the Locations module
 * https://github.com/SuiteCRM/SuiteCRM/pull/10832[PR #10832] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/9788[#9788]: Database failures in subpanels
 * https://github.com/SuiteCRM/SuiteCRM/pull/10849[PR #10849] - Update composer dependencies
@@ -82,6 +83,7 @@ A new configuration option `disable_v4_api_query_where` has been added. This opt
 * https://github.com/SuiteCRM/SuiteCRM/pull/10838[PR #10838] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10594[#10594]: Bad relationship definitions filling the suitecrm logs
 * https://github.com/SuiteCRM/SuiteCRM/pull/10826[PR #10826] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10825[#10825]: Truncated value when saving large values in workflow and report conditions
 * https://github.com/SuiteCRM/SuiteCRM/pull/10870[PR #10870] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10023[#10023]: Email Folders Don't Select
+* https://github.com/SuiteCRM/SuiteCRM/pull/10878[PR #10878] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/8989[#8989]: Database failure when exporting with a relate field filter
 * https://github.com/SuiteCRM/SuiteCRM/pull/10875[PR #10875] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10874[#10874]: 'Associated user' field in OAuth Clients and Tokens lists does not link correctly
 * https://github.com/SuiteCRM/SuiteCRM/pull/10869[PR #10869] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10763[#10763]: SMTP credentials wrong after changing a field in outbound email settings
 * https://github.com/SuiteCRM/SuiteCRM/pull/10860[PR #10860] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10859[#10859]: Auth window loses connection to the opener when requesting an OAuth token
@@ -96,11 +98,13 @@ SuiteCRM is built with and for its community — thank you to everyone who repor
 
 _Special thanks to the following contributors for their contributions to this release:_
 
-{{% ghcontributors BastianHammer SinergiaCRM timo-ecm2 pstevens71 rpeshnegi ctucker1984 communig8-public pgorod LoLei dtosun61 %}}
+{{% ghcontributors mpuyosa91 BastianHammer SinergiaCRM timo-ecm2 pstevens71 rpeshnegi ctucker1984 communig8-public pgorod LoLei dtosun61 %}}
 
 _Special thanks to everyone who reported the security issues addressed in this release!_
 
-{{% ghcontributors MichaelPasternak1337 tuannm-1876 morimori-dev larlarua mosaa404 TristanInSec EntroVyx AdrianJunge ashrexon tunelko leduckhuong radoi-teodor furkan1x337 geo-chen amwhoi voraci0us usmonkhudoyorov adilkhan7546 TA-MU-TA prakhar0x01 Shaon-Xis wooseokdotkim tikket1 isch1zo f3nrir77%}} Nagarajan Selvaraj Paulmony
+{{% ghcontributors MichaelPasternak1337 tuannm-1876 morimori-dev larlarua mosaa404 TristanInSec EntroVyx AdrianJunge ashrexon tunelko leduckhuong radoi-teodor furkank1337 geo-chen amwhoi voraci0us usmonkhudoyorov adilkhan7546 TA-MU-TA prakhar0x01 Shaon-Xis wooseokdotkim tikket1 isch1zo f3nrir77 %}}
+
+Also reported by: Nagarajan Selvaraj Paulmony.
 
 Visit https://suitecrm.com/releases/[Releases] for the appropriate upgrade package for your installation.
 
