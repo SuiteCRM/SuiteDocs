@@ -11,6 +11,327 @@ aliases:
 :icons: font
 :imagesdir: /images/en/8.x/admin/release
 
+== 8.10.3
+
+_Released 15th December 2026_
+
+=== icon:box-open[] Assets
+
+* https://github.com/SuiteCRM/SuiteCRM-Core/releases/tag/v8.10.3[GitHub — Download v8.10.3]
+* link:../../installation-guide/downloading-installing[SuiteCRM 8 Install Guide]
+* link:../../upgrading[SuiteCRM 8 Upgrade Guide]
+* https://sourceforge.net/projects/suitecrmtranslations/files/8.10/[Download the latest SuiteCRM 8 translations]
+
+===  icon:check[] Release Notes
+
+==== Important Notes
+
+===== Installs behind a reverse proxy must list the proxy in trusted_proxy_ips
+
+The client IP address is now taken from forwarding headers (`X-Forwarded-For`, `Client-IP` or the `ip_variable` setting) only when the request comes from an address listed in the new `trusted_proxy_ips` setting. The list is empty by default, so behind a reverse proxy, load balancer or CDN SuiteCRM now sees the proxy address as the client IP: login history, the Web to Lead IP address and the session IP check all use it, and a proxy pool that changes address can log users out with an "IP address changed" message. Add the proxy address(es) to `trusted_proxy_ips` in `config_override.php`, for example `['10.0.0.5']`. Installs that are not behind a proxy need no change.
+
+===== Web to Lead forms redirect only to hosts you have listed
+
+Web to Lead and Web to Person forms now redirect the visitor after submission only to hosts listed in the Web to Lead options. The list is empty by default, and an empty list blocks every redirect, including to your own site. The lead is still saved and the visitor sees the standard thank-you message instead. If your forms use a redirect URL, add its host name (for example `www.example.com`), one per row, in Admin > Campaign Settings > Web to Lead Options, or set `web_to_lead_allowed_redirect_hosts` in `config_override.php`. Only the host name is compared, so the scheme, port and path are ignored.
+
+===== Shared calendar users follow the Filter User List setting
+
+The users you can share a calendar with, and whose calendars you can view, are now limited by the Security Suite "Filter User List" setting. With it turned on, a non-admin user only sees and can share with users in their own security groups. If a user reports that they can no longer share or see a colleague's calendar, check this setting and their group membership. Installs with the setting off are unchanged.
+
+===== Maps geocoding cron over HTTP needs a secret
+
+The Maps module geocoding batch (`index.php?module=jjwg_Maps&entryPoint=jjwg_Maps&cron=1`) can no longer be called anonymously and now returns 403. If you run it from an external cron job with curl or wget, add `$sugar_config['jjwg_maps_cron_secret'] = '<random value>';` to `config_override.php` and append `&cron_key=<random value>` to the URL, or run it from the command line instead. An administrator who is logged in can still start it.
+
+==== icon:lock[] Security
+
+{{% notice warning %}}
+Important: This release includes critical security fixes, we strongly recommend users of older versions to update as soon as possible
+{{% /notice %}}
+
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Arbitrary File Upload] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-h5h4-cv87-jgr5[GitHub Advisory] | Reporter: Ravindu Wickramasinghe (rvz)
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Authentication] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-ghv2-f457-jpqp[GitHub Advisory] | Reporter: Security Researcher Ahmed Mosaa
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-h563-v532-v64p[GitHub Advisory] | Reporter: Max Gabriel (EntroVyx)
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Remote Code Execution] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-vm94-w27r-6vq2[GitHub Advisory] | Reporter: Nozomu Sasaki (@morimori-dev)
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-j7w8-28cw-6vjc[GitHub Advisory] | Reporter: Morris-be
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-2rc8-h5vx-c4q8[GitHub Advisory] | Reporter: tikket1
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Path Traversal] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-mgf8-p34c-896v[GitHub Advisory] | Reporter: Nozomu Sasaki (@morimori-dev)
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Log Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-x79c-8f72-prch[GitHub Advisory] | Reporter: Security Researcher Ahmed Mosaa
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Authentication] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-fwmr-5p28-9hf7[GitHub Advisory] | Reporter: MichaelPasternak1337
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-q29f-4cr3-v4j9[GitHub Advisory] | Reporter: larlarua
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Open Redirect] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-whww-fv37-4jmf[GitHub Advisory] | Reporter: debibobo
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Cross-Site Scripting] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-wg34-m4q5-r5vf[GitHub Advisory] | Reporter: Leousum
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Cross-Site Scripting] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-qfrx-cqw5-793v[GitHub Advisory] | Reporter: Leousum
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-rv3q-hm5f-c63r[GitHub Advisory] | Reporter: Leousum
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Server-Side Request Forgery] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-7ppr-gm53-f6q7[GitHub Advisory] | Reporter: Leousum
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Cross-Site Scripting] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-8xfg-wf26-25rc[GitHub Advisory] | Reporter: stevejenkin
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Authentication] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-jh86-m878-w462[GitHub Advisory] | Reporter: Yash Shendge (GitHub: ashrexon)
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Cross-Site Scripting] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-x6ch-5v72-gjm8[GitHub Advisory] | Reporter: EndlssNightmare
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Hard-coded Credentials] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-3w43-852j-v4wq[GitHub Advisory] | Reporter: root0x7
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Arbitrary File Upload] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-2qwg-pjhp-556v[GitHub Advisory] | Reporter: root0x7
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Cross-Site Scripting] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-mh9w-8rph-f87p[GitHub Advisory] | Reporter: root0x7
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-9cvf-v76p-gxmf[GitHub Advisory] | Reporter: APhuongKMA
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Open Redirect] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-f9ff-87q3-jf3h[GitHub Advisory] | Reporter: APhuongKMA
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-w569-g63c-f2fm[GitHub Advisory] | Reporter: EclipsSec
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Cross-Site Request Forgery] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-h984-cq2f-vj77[GitHub Advisory] | Reporter: chakrapani150
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-9r89-g6qx-9vrg[GitHub Advisory] | Reporter: Josan George
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-wmhp-xwvq-mggj[GitHub Advisory] | Reporter: Meowmycks
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Authentication] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-g4gf-9mc6-9m6r[GitHub Advisory] | Reporter: voraci0us
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-r2vx-w6wc-6wgw[GitHub Advisory] | Reporter: callmelam2310
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-jrv7-xppc-xqqr[GitHub Advisory] | Reporter: Security Researcher Ahmed Mosaa
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Server-Side Request Forgery] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-mgp7-jcrm-x37j[GitHub Advisory] | Reporter: pyuysig
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-2r5f-7gfp-423x[GitHub Advisory] | Reporter: adilasyyed
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-hwgq-h857-j5gx[GitHub Advisory] | Reporter: @TA-MU-TA (LXY) and @eric-owo
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-x62h-9pj3-ppcv[GitHub Advisory] | Reporter: @TA-MU-TA (LXY) and @eric-owo
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-6ww4-344v-v79h[GitHub Advisory] | Reporter: mjbommar
+* CVE: https://nvd.nist.gov/vuln/detail/CVE-2026-136597[CVE-2026-136597: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-x8wj-f9r4-ggf9[GitHub Advisory] | Reporter: @TA-MU-TA (LXY) and @eric-owo
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-6fpm-ffq5-6ppj[GitHub Advisory] | Reporter: @TA-MU-TA (LXY) and @eric-owo
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-4v94-wgc3-59hm[GitHub Advisory] | Reporter: @TA-MU-TA (LXY) and @eric-owo
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-rhq4-cp2m-86mv[GitHub Advisory] | Reporter: @TA-MU-TA (LXY) and @eric-owo
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-f7cj-6v53-p2rf[GitHub Advisory] | Reporter: Dokaoista
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-p7jw-94pr-6f23[GitHub Advisory] | Reporter: Dokaoista
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Server-Side Request Forgery] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-6v9q-7vjm-xm9p[GitHub Advisory] | Reporter: infernosalex
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-wc9j-mj74-5fr6[GitHub Advisory] | Reporter: infernosalex
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-8rx4-fjjh-xw9j[GitHub Advisory] | Reporter: infernosalex
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-jfh3-2qpc-pqw6[GitHub Advisory] | Reporter: infernosalex
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-f487-6mwf-wpqp[GitHub Advisory] | Reporter: infernosalex
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Server-Side Request Forgery] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-9vr5-rxgm-q9gx[GitHub Advisory] | Reporter: mjbommar
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM-Core/security/advisories/ghsa-8w4c-cw5v-cjgp[GitHub Advisory] | Reporter: prakhar0x01
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM-Core/security/advisories/ghsa-j8w8-w854-7jc4[GitHub Advisory] | Reporter: prakhar0x01
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Information Disclosure] | https://github.com/SuiteCRM/SuiteCRM-Core/security/advisories/ghsa-h43f-747p-j6wg[GitHub Advisory] | Reporter: prakhar0x01
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM-Core/security/advisories/ghsa-xvrf-rgcw-m73j[GitHub Advisory] | Reporter: prakhar0x01
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-5q7r-8cxm-ch53[GitHub Advisory] | Reporter: lengocanh, Sun* Cyber Security Research Team
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-c9c3-3j4p-rgqv[GitHub Advisory] | Reporter: slpoiuewalspoid-dotcom
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Path Traversal] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-m5fc-hq69-v3wv[GitHub Advisory] | Reporter: slpoiuewalspoid-dotcom
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Path Traversal] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-r2rv-3p8f-xhw5[GitHub Advisory] | Reporter: slpoiuewalspoid-dotcom
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-79c5-vqj9-jc35[GitHub Advisory] | Reporter: William957-web
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Cross-Site Scripting] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-x3r6-jg9c-j6g5[GitHub Advisory] | Reporter: Mike-Ki
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-c6m7-73h5-97jr[GitHub Advisory] | Reporter: @TA-MU-TA (LXY) and @eric-owo
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Server-Side Request Forgery] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-5mg6-f98j-rm53[GitHub Advisory] | Reporter: tonghuaroot
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-6rgq-7pfx-h73x[GitHub Advisory] | Reporter: iiihaiii
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM-Core/security/advisories/ghsa-gvxp-j8mw-g68f[GitHub Advisory] | Reporter: allannjuguna
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Cross-Site Scripting] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-xj5f-x4pj-j467[GitHub Advisory] | Reporter: allannjuguna
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-53wf-jw44-qf5r[GitHub Advisory] | Reporter: cy3erm
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM-Core/security/advisories/ghsa-hj8w-gfxc-mwgx[GitHub Advisory] | Reporter: 0xDBJ
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Remote Code Execution] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-3r6g-gvfj-f3xh[GitHub Advisory] | Reporter: L0stHeart
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Local File Inclusion] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-76rh-vcr3-4wgv[GitHub Advisory] | Reporter: L0stHeart
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-wc78-wj2c-qvrv[GitHub Advisory] | Reporter: L0stHeart
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Local File Inclusion] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-rvwx-gmg7-8w3g[GitHub Advisory] | Reporter: L0stHeart
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-xw5g-j893-cfj9[GitHub Advisory] | Reporter: L0stHeart
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-69m7-mmg5-w875[GitHub Advisory] | Reporter: Arpit Jain (GitHub handle: arpitjain099)
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-g4gq-v9hr-4prh[GitHub Advisory] | Reporter: zzzteph
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-h8fq-pqjh-h8hg[GitHub Advisory] | Reporter: zzzteph
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Path Traversal] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-j8gv-h5w6-h9pm[GitHub Advisory] | Reporter: daytriftnewgen
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-wg65-f8gq-qc4r[GitHub Advisory] | Reporter: p4p3r (@P4P3R-HAK, CYBERONE)
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Open Redirect] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-f68j-9gmh-7rpq[GitHub Advisory] | Reporter: p4p3r (@P4P3R-HAK, CYBERONE)
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Path Traversal] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-m44x-pjgv-wmrw[GitHub Advisory] | Reporter: p4p3r (@P4P3R-HAK, CYBERONE)
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Path Traversal] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-4hcj-xxhh-v7g8[GitHub Advisory] | Reporter: p4p3r (@P4P3R-HAK, CYBERONE)
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Remote Code Execution] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-grqp-3h7w-hr4w[GitHub Advisory] | Reporter: entropy1337
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-8mf8-rx94-mjpg[GitHub Advisory] | Reporter: Knightery
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Cross-Site Scripting] | https://github.com/SuiteCRM/SuiteCRM-Core/security/advisories/ghsa-h35h-jprr-2v94[GitHub Advisory] | Reporter: Anonymous
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM-Core/security/advisories/ghsa-mgfj-rv5c-c5p3[GitHub Advisory] | Reporter: SRTSubmersionAI
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-h92c-4rhh-62fw[GitHub Advisory] | Reporter: Nicat Sultanov (@Sultan0f1)
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Certificate Validation] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-mf62-6j8c-674w[GitHub Advisory] | Reporter: Xusheng Li
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-72vp-qx27-jqx5[GitHub Advisory] | Reporter: Mathiaz and Sorona Triage Team
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-v25p-jp8x-gw23[GitHub Advisory] | Reporter: 360AlphaLab
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-8m99-58rg-r22v[GitHub Advisory] | Reporter: 360AlphaLab
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-4pq4-23ph-9j6w[GitHub Advisory] | Reporter: 360AlphaLab
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-hr42-qqf5-xrpg[GitHub Advisory] | Reporter: 360AlphaLab
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-vf6x-fj2x-cv59[GitHub Advisory] | Reporter: 360AlphaLab
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Authentication] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-9hvj-7pq6-3489[GitHub Advisory] | Reporter: Wentao He
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-f3x5-69qc-p972[GitHub Advisory] | Reporter: jdh5202
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-j2rm-ghmx-cqr9[GitHub Advisory] | Reporter: Sakil Ahamed
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM-Core/security/advisories/ghsa-fp9p-mhv9-5q7x[GitHub Advisory] | Reporter: Jack Heysel
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-v893-wvm3-9fmq[GitHub Advisory] | Reporter: Nguyen Tuan Anh (@anonymous123-ux-svg)
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-r6ff-fgw7-v367[GitHub Advisory] | Reporter: Mathiaz and Sorona Triage Team
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Authentication] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-rwwx-p9vg-xg42[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-pqf3-m7xv-fh5p[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-cx5v-xq99-fg22[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-6mhv-5mgc-hwhh[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-3w9w-c59j-mx94[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-hq4h-9rph-4hpx[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-pw6p-p59w-cf87[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-35vh-6m4h-q25f[GitHub Advisory] | Reporter: Sitevo
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Cross-Site Scripting] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-w5rh-9cr6-5p2p[GitHub Advisory] | Reporter: Return-Zer0
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Arbitrary File Upload] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-c5p2-vgrf-mcj3[GitHub Advisory] | Reporter: Anonymous
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Cross-Site Scripting] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-qr58-x87c-w6mc[GitHub Advisory] | Reporter: Return-Zer0
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Cross-Site Scripting] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-phr5-fh9q-vpc3[GitHub Advisory] | Reporter: Return-Zer0
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-fr5j-q3g4-j344[GitHub Advisory] | Reporter: maso-soup
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Server-Side Request Forgery] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-rw9r-76r9-4pjg[GitHub Advisory] | Reporter: Shinya Murakami (@4n86rakam1)
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Cross-Site Scripting] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-5fq8-ffjq-gvv5[GitHub Advisory] | Reporter: Return-Zer0
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Path Traversal] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-c3vp-xpx4-2mqj[GitHub Advisory] | Reporter: Return-Zer0
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Path Traversal] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-3m8r-g45v-mf97[GitHub Advisory] | Reporter: KimiSecurityTeam
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-j56p-8mvj-mhmm[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Path Traversal] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-mj2p-4538-jc2p[GitHub Advisory] | Reporter: KimiSecurityTeam
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Local File Inclusion] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-hvpj-m382-jpvj[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-xhpc-r9j2-wv34[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-62q5-j45j-ffp2[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-hfw9-x38g-grgh[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-x3hx-87h9-gffh[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-pvqp-93cm-w3g2[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-q2mr-8cgq-m4w6[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-v476-8px2-wvxm[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-mxw9-hrhg-g2f6[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-r777-qf7m-5h2m[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-wvgp-528w-g986[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-r23h-g24v-9xr3[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-8wrg-f369-xc3r[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-wx4x-6p58-62qp[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-2q43-5rwh-xhhh[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Open Redirect] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-7xvv-286p-6fj9[GitHub Advisory] | Reporter: T0x1cG
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-px46-9j6g-xjfv[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-xc3x-m8cq-94wg[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-vxwj-wvg4-2fgj[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-2pfj-mqh6-87qf[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-25q7-2f35-cx7g[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-gc49-674p-mq62[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Cross-Site Scripting] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-fjm8-5grm-4pwp[GitHub Advisory] | Reporter: h0lyhacker
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-fwhw-h3xr-55w8[GitHub Advisory] | Reporter: Return-Zer0
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Open Redirect] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-638r-37g6-mwvx[GitHub Advisory] | Reporter: Return-Zer0
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Cross-Site Scripting] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-49mw-793w-382g[GitHub Advisory] | Reporter: Return-Zer0
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-5f5v-pcqm-9mcg[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Server-Side Request Forgery] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-h392-mgfw-mf35[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Denial of Service] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-xgx7-8m32-fpqh[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Denial of Service] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-xwhh-f7xp-qqpc[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Denial of Service] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-wjfh-f88j-82j2[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Denial of Service] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-ggp3-m24p-x9pm[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Information Disclosure] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-v5f8-839v-rr4c[GitHub Advisory] | Reporter: Hama1cco
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-wjf7-h5r5-gj34[GitHub Advisory] | Reporter: @TA-MU-TA (LXY) and @eric-owo
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-f2vw-r96q-wgv3[GitHub Advisory] | Reporter: d3ckkNo0b (Duc Nguyen, NTCS)
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Information Disclosure] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-j6pp-pw2f-g596[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-435h-p7mw-285p[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-h93r-hwcp-5m54[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-58fw-v3x4-cv4c[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-9722-2gh2-3pg6[GitHub Advisory] | Reporter: fereidani
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Cross-Site Scripting] | https://github.com/SuiteCRM/SuiteCRM-Core/security/advisories/ghsa-phcj-p5qc-hx3j[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM-Core/security/advisories/ghsa-mh52-529m-p572[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM-Core/security/advisories/ghsa-48xr-gm8p-jprj[GitHub Advisory] | Reporter: mean3374
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-q5r5-qw4j-5r36[GitHub Advisory] | Reporter: eric-owo
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-vg5f-p3jq-h53r[GitHub Advisory] | Reporter: eric-owo
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-j279-5chc-cmv4[GitHub Advisory] | Reporter: dibsy
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-mjrg-qg48-fjm6[GitHub Advisory] | Reporter: Return-Zer0
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Server-Side Request Forgery] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-93pv-q2fh-h584[GitHub Advisory] | Reporter: DakshRocks21
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-6j92-mfxp-9jh7[GitHub Advisory] | Reporter: DakshRocks21
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Cross-Site Request Forgery] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-9mff-54fc-pj59[GitHub Advisory] | Reporter: Anonymous
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Information Disclosure] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-pc8c-6fpf-2j62[GitHub Advisory] | Reporter: Anonymous
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Insufficiently Random Values] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-hjvj-c7wc-j67q[GitHub Advisory] | Reporter: Anonymous
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-hh3c-r4mj-vmx2[GitHub Advisory] | Reporter: Anonymous
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-9j8x-h423-4hgq[GitHub Advisory] | Reporter: Anonymous
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Authentication] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-h6vj-h55r-mffg[GitHub Advisory] | Reporter: Anonymous
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-5hxw-gw85-fpv3[GitHub Advisory] | Reporter: Anonymous
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-56q8-xxwq-r5vx[GitHub Advisory] | Reporter: Anonymous
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Server-Side Request Forgery] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-67c8-rq74-mpm2[GitHub Advisory] | Reporter: Anonymous
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-29fg-4g99-qj2g[GitHub Advisory] | Reporter: Anonymous
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-6535-frq7-9hm4[GitHub Advisory] | Reporter: Anonymous
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Denial of Service] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-c568-q2v7-95jr[GitHub Advisory] | Reporter: Anonymous
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-vj56-hc4r-3qvx[GitHub Advisory] | Reporter: Anonymous
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Cross-Site Scripting] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-cg9q-q4q4-mrw4[GitHub Advisory] | Reporter: Anonymous
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Open Redirect] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-v966-6cpv-hjp4[GitHub Advisory] | Reporter: Anonymous
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-mf7m-2p67-h7cw[GitHub Advisory] | Reporter: Anonymous
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-j7cw-3937-qcp3[GitHub Advisory] | Reporter: Anonymous
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-h7fc-xxqx-g553[GitHub Advisory] | Reporter: Anonymous
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Information Disclosure] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-f4vj-rp46-7pjm[GitHub Advisory] | Reporter: Anonymous
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-xvxv-gjc2-8c5g[GitHub Advisory] | Reporter: Tarou-T
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Authentication] | https://github.com/SuiteCRM/SuiteCRM-Core/security/advisories/ghsa-5j24-gwcf-j792[GitHub Advisory] | Reporter: Ahmed Elsanosi
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-p9hg-fgrp-2hgr[GitHub Advisory] | Reporter: eric-owo
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM-Core/security/advisories/ghsa-43rm-59wq-g25h[GitHub Advisory] | Reporter: tsurutanmen
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: SQL Injection] | https://github.com/SuiteCRM/SuiteCRM/security/advisories/ghsa-4vqv-784r-vhmv[GitHub Advisory] | Reporter: stilwel
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM-Core/security/advisories/ghsa-frjx-grrx-4r3v[GitHub Advisory] | Reporter: rlawltnrj
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Arbitrary File Upload] | https://github.com/SuiteCRM/SuiteCRM-Core/security/advisories/ghsa-c22j-whc9-3rhf[GitHub Advisory] | Reporter: Felix Fritzsche
+* CVE: https://nvd.nist.gov/vuln/detail/Pending[CVE-Pending: Improper Access Control] | https://github.com/SuiteCRM/SuiteCRM-Core/security/advisories/ghsa-w997-5rmc-6w4q[GitHub Advisory] | Reporter: Ajeigbe Fadilulah Olayinka
+
+==== icon:bug[] Bug Fixes
+
+* https://github.com/SuiteCRM/SuiteCRM-Core/pull/934[PR #934] - Fix https://github.com/SuiteCRM/SuiteCRM-Core/issues/309[#309]: 'Help Text' in Studio not working.
+* https://github.com/SuiteCRM/SuiteCRM-Core/pull/867[PR #867] - Fix https://github.com/SuiteCRM/SuiteCRM-Core/issues/866[#866]: Reply-to settings not respected when sending email
+* https://github.com/SuiteCRM/SuiteCRM-Core/pull/1025[PR #1025] - Fix https://github.com/SuiteCRM/SuiteCRM-Core/issues/882[#882]: The first contact in the Accounts Contact subpanel doesn't show the salutation
+* https://github.com/SuiteCRM/SuiteCRM-Core/pull/1024[PR #1024] - Fix https://github.com/SuiteCRM/SuiteCRM-Core/issues/998[#998]: Cannot print PDF Quote, without the export permission
+* https://github.com/SuiteCRM/SuiteCRM-Core/pull/1026[PR #1026] - Fix https://github.com/SuiteCRM/SuiteCRM-Core/issues/713[#713]: Currency symbol is incorrect in contract list
+* https://github.com/SuiteCRM/SuiteCRM-Core/pull/1033[PR #1033] - Fix https://github.com/SuiteCRM/SuiteCRM-Core/issues/931[#931]: Bug: Alerts module does not load in SuiteCRM 8.10.1 due to Angular shared module version mismatch
+* https://github.com/SuiteCRM/SuiteCRM-Core/pull/1023[PR #1023] - Fix https://github.com/SuiteCRM/SuiteCRM-Core/issues/813[#813]: Editing field properties in list view of Emails module (from Studio) results in fully crashed SuiteCRM instance
+* https://github.com/SuiteCRM/SuiteCRM-Core/pull/1043[PR #1043] - Fix https://github.com/SuiteCRM/SuiteCRM-Core/issues/1035[#1035]: Merge duplicates doesn't work on Targets
+* https://github.com/SuiteCRM/SuiteCRM-Core/pull/1042[PR #1042] - Fix https://github.com/SuiteCRM/SuiteCRM-Core/issues/834[#834]: Modified By and Created By appear as text fields in the filter
+* https://github.com/SuiteCRM/SuiteCRM-Core/pull/1045[PR #1045] - Fix record validation custom errors display
+* https://github.com/SuiteCRM/SuiteCRM-Core/pull/1044[PR #1044] - Fix https://github.com/SuiteCRM/SuiteCRM-Core/issues/1222[#1222]: Refactor HistoryTimelineDataHandler to improve union query column handling
+* https://github.com/SuiteCRM/SuiteCRM-Core/pull/1031[PR #1031] - Fix early return in cleanBean
+* https://github.com/SuiteCRM/SuiteCRM-Core/pull/1054[PR #1054] - Fix - Compose opens blank popup
+* https://github.com/SuiteCRM/SuiteCRM-Core/pull/1055[PR #1055] - Fix https://github.com/SuiteCRM/SuiteCRM-Core/issues/895[#895]: The Quick Actions menu is displaying items in an unexpected order
+* https://github.com/SuiteCRM/SuiteCRM-Core/pull/1053[PR #1053] - Fix https://github.com/SuiteCRM/SuiteCRM-Core/issues/1020[#1020]: LDAP: autocreation of users not working
+* https://github.com/SuiteCRM/SuiteCRM-Core/pull/1178[PR #1178] - Fix https://github.com/SuiteCRM/SuiteCRM-Core/issues/802[#802]: Float and Decimal don't accept / display correctly, when 1000s separator & decimal symbol changed
+
+===== From SuiteCRM 7.15.3
+
+* https://github.com/SuiteCRM/SuiteCRM/pull/10797[PR #10797] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/7744[#7744]: Deprecated Code to Remove
+* https://github.com/SuiteCRM/SuiteCRM/pull/10796[PR #10796] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10788[#10788]: AOR_Reports print only header in pdf than break with
+* https://github.com/SuiteCRM/SuiteCRM/pull/9620[PR #9620] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/9619[#9619]: Surveys - Deleting records from related modules in cascade
+* https://github.com/SuiteCRM/SuiteCRM/pull/10921[PR #10921] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10920[#10920]: Scheduler Advanced Interval input fields are too small
+* https://github.com/SuiteCRM/SuiteCRM/pull/10919[PR #10919] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10918[#10918]: Import duplicate field chooser columns do not display
+* https://github.com/SuiteCRM/SuiteCRM/pull/10933[PR #10933] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10908[#10908]: Unable to edit/create Email templates with Mozaik
+* https://github.com/SuiteCRM/SuiteCRM/pull/10943[PR #10943] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/1035[#1035]: Module builder - fails on publish or export
+* https://github.com/SuiteCRM/SuiteCRM/pull/10937[PR #10937] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10769[#10769]: Unused custom field 'case_attachments_display' causing slowness in cases module listing
+* https://github.com/SuiteCRM/SuiteCRM/pull/10942[PR #10942] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/7962[#7962]: Emails can't be sent if apostrophe is in email address
+* https://github.com/SuiteCRM/SuiteCRM/pull/10932[PR #10932] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10898[#10898]: Project Gantt Chart: A task spanning a few hours is displayed as a two days task
+* https://github.com/SuiteCRM/SuiteCRM/pull/10944[PR #10944] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10895[#10895]: Possible regression 8.10.2: API access denied for no obvious reason (Contracts)
+* https://github.com/SuiteCRM/SuiteCRM/pull/10855[PR #10855] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10798[#10798]: PHP Warning: Trying to access array offset on null in modules/AOS_Products_Quotes/Line_Items.php on line 33
+* https://github.com/SuiteCRM/SuiteCRM/pull/10930[PR #10930] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10929[#10929]: API email1 filter results ignore page size parameter
+* https://github.com/SuiteCRM/SuiteCRM/pull/10915[PR #10915] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10914[#10914]: Maps module - The newly added maps do not work
+* https://github.com/SuiteCRM/SuiteCRM/pull/10951[PR #10951] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10848[#10848]: Inbound Email -> "Mail Server Port" uses Thousand Separators if value is more than 4 digits long
+* https://github.com/SuiteCRM/SuiteCRM/pull/10938[PR #10938] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10912[#10912]: V8 API datetimes are returned without seconds
+* https://github.com/SuiteCRM/SuiteCRM/pull/10950[PR #10950] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10877[#10877]: Empty subpanel and AJAX loading failure when the related module is disabled by Role ACL
+* https://github.com/SuiteCRM/SuiteCRM/pull/10949[PR #10949] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10924[#10924]: Standard documents subpanel won't show up in leads
+* https://github.com/SuiteCRM/SuiteCRM/pull/10948[PR #10948] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10811[#10811]: Wrong sum in invoices when rounding to 2 decimal places
+* https://github.com/SuiteCRM/SuiteCRM/pull/10947[PR #10947] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10925[#10925]: API filtering on related fields does not work
+* https://github.com/SuiteCRM/SuiteCRM/pull/10946[PR #10946] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/9741[#9741]: Soap api v4_1 is not working with php 8 must be a valid callback, non-static method SugarWebServiceImplv4_1::login()
+* https://github.com/SuiteCRM/SuiteCRM/pull/10955[PR #10955] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10819[#10819]: Autocomplete on import view does not work
+* https://github.com/SuiteCRM/SuiteCRM/pull/10954[PR #10954] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10897[#10897]: Infinite logic hook loop on project duplication
+* https://github.com/SuiteCRM/SuiteCRM/pull/8875[PR #8875] - Fix the module display permission of the home dashboard
+* https://github.com/SuiteCRM/SuiteCRM/pull/8369[PR #8369] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/8368[#8368]: Merging contact resend Case Notification to existing cases
+* https://github.com/SuiteCRM/SuiteCRM/pull/10913[PR #10913] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10907[#10907]: Remove Unintended `<` Symbol from SuiteCRM Trademark Notice
+* https://github.com/SuiteCRM/SuiteCRM/pull/10989[PR #10989] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10775[#10775]: Validation error in quote about missing product, doesn't disappear, after adding a product
+* https://github.com/SuiteCRM/SuiteCRM/pull/10990[PR #10990] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10069[#10069]: Workflow condition with related entity on date field type doesn't save the date value
+* https://github.com/SuiteCRM/SuiteCRM/pull/10991[PR #10991] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10968[#10968]: Line item totals subtract line discount twice on hotfix (regression from #10948)
+* https://github.com/SuiteCRM/SuiteCRM/pull/10992[PR #10992] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/7919[#7919]: Querying Elastic search with german umlauts showing encoding errors
+* https://github.com/SuiteCRM/SuiteCRM/pull/10978[PR #10978] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10765[#10765]: The current logo bug
+* https://github.com/SuiteCRM/SuiteCRM/pull/10977[PR #10977] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10618[#10618]: Order of modules in unified search results does not correspond to order in settings (Elasticsearch)
+* https://github.com/SuiteCRM/SuiteCRM/pull/10995[PR #10995] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/8400[#8400]: When setting show_header to false in any view with subpanels it throws javascript errors
+* https://github.com/SuiteCRM/SuiteCRM/pull/10970[PR #10970] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10958[#10958]: Pre-Filter isn't working in popup search, when containing '&'
+* https://github.com/SuiteCRM/SuiteCRM/pull/10972[PR #10972] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10931[#10931]: Merge Records screen breaks when a merged field contains an apostrophe
+* https://github.com/SuiteCRM/SuiteCRM/pull/10976[PR #10976] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/8847[#8847]: Survey Responses create a new Case and email the Contact
+* https://github.com/SuiteCRM/SuiteCRM/pull/11001[PR #11001] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/5968[#5968]: AOR Reports - incorrect start date calculated for Last Quarter period when in the 4th quarter
+* https://github.com/SuiteCRM/SuiteCRM/pull/11002[PR #11002] - Fix https://github.com/SuiteCRM/SuiteCRM/issues/10966[#10966]: Non admin api users unable to query AOS_Products_Quotes module
+
+==== icon:star[] Improvements
+
+* *Multirelate fields in list views, Studio and filters* — Multirelate fields that already exist can now be edited and used in other layouts in Studio, added as columns to list views, and available in list-view search and saved filters. Until now they could only be displayed on the record view. (https://github.com/SuiteCRM/SuiteCRM-Core/pull/1048[PR #1048])
+* *Readonly field logic* — A new field logic type lets you make a field read-only dynamically, based on the values of other fields. (https://github.com/SuiteCRM/SuiteCRM-Core/pull/1047[PR #1047])
+* *Field logic on fields that are not displayed* — Field logic now runs on load for fields that are not currently rendered, such as fields on another tab, and takes the view mode into account when deciding whether it has to run again. Previously the logic did not trigger for fields on a tab that hadn't been opened. (https://github.com/SuiteCRM/SuiteCRM-Core/pull/1046[PR #1046])
+
+===== From SuiteCRM 7.15.3
+
+* *Web to Lead allowed redirect hosts in Campaign Settings* — Administrators can now manage the hosts a Web to Lead form may redirect to from Admin > Campaign Settings, in a new Web to Lead Options section, instead of editing `config_override.php`. Entries are tidied on save: a full URL is reduced to its host, and duplicates and invalid entries are ignored. The "Campaign Email Settings" admin link is now called "Campaign Settings". (https://github.com/SuiteCRM/SuiteCRM/pull/10945[PR #10945])
+
+=== icon:heart[] Community
+
+SuiteCRM is built with and for its community — thank you to everyone who reported issues, submitted feedback, and contributed code to this release.
+
+_Special thanks to the following contributors for their contributions to this release:_
+
+{{% ghcontributors abuzarfaris BastianHammer wannadreamforever shubham-pawar markorakar LoLei eM-Bees jeo65 lukio connorshea profago SinergiaCRM ghermans rahulshinde19 restena-sw ssamko0911 omidpand N8Matteo 296721605 J-Light harshal-paltse re8260 5eBeKs schapsl ZizOsher marin-h jayhemnani9910 officialasishkumar beyondhelp00 babington-andy richard-bentley %}}
+
+_Special thanks to everyone who reported the security issues addressed in this release!_
+
+{{% ghcontributors prakhar0x01 allannjuguna 0xDBJ Rekhyt99 jheysel-r7 mean3374 elsanose01 tsurutanmen rlawltnrj rvzsec mosaa404 EntroVyx morimori-dev Morris-be tikket1 MichaelPasternak1337 larlarua debibobo Leousum stevejenkin ashrexon EndlssNightmare root0x7 APhuongKMA EclipsSec chakrapani150 JosanGeorge Meowmycks voraci0us callmelam2310 pyuysig adilasyyed TA-MU-TA mjbommar Dokaoista infernosalex anhln-3312 slpoiuewalspoid-dotcom William957-web Mike-Ki tonghuaroot iiihaiii cy3erm L0stHeart arpitjain099 zzzteph daytriftnewgen P4P3R-HAK entropy1337 Knightery Sultan0f1 xusheng6 mik4jenk-cmyk 360AlphaLab Bob-wentao jdh5202 sakilahamed anonymous123-ux-svg Sitevo Return-Zer0 maso-soup 4n86rakam1 KimiSecurityTeam T0x1cG h0lyhacker Hama1cco d3ckkNo0b fereidani eric-owo dibsy DakshRocks21 Tarou-T stilwel CyberKareem Ki1ro0133 5ud0er Kunnnal007 mateusz-sa Infinit3i MDnyn zenniskayy2k4 labeebSabbah william5647 mal-neyugn d3do-23 boiharsh elhdadade utkusen Tike00 torjan0 taanhitaland-ai MedAziz1 misecx moke-cloud thaidn d3dn0v4 medamineelhatimi tpq2030 jbressers-vc vinzabe opswat-unit515 temantih TOzyTOl wong-hau-pepelu SuperUserDone NguyenHuy-0512 janssensjelle zaehuncho cbev0x fabian-lu-ha Cbdlll haihuoc gudangkantong xShadow-Monarch BabaYaga0x01 nikhilagrawalsf Alien0ne realtasty D3athMayCry Vellimakhlooq FredMFNRogers kruthikiran2007 chrispham-cyber adityasunny06help-coder Andyw0504 kats1123 SoronaReports gR3nn Paius-George shravank75 rodrigoafsilva RayanAlmulhim TianMaXingK sm-consulting I3ojar gitupofftheflooranddosomework wawdaneshankar lsmith1-godaddy 0xkalawy Mosabcyber haolin-chen-actava ILKokoron x8bitranjit shiro1628 %}}
+
+Also reported by: Felix Fritzsche, Ajeigbe Fadilulah Olayinka.
+
+Visit https://suitecrm.com/releases/[Releases] for the appropriate upgrade package for your installation.
+
+* *Found a Bug?* https://github.com/suitecrm/SuiteCRM-Core/issues[Submit an Issue]
+* *Want to contribute?* https://github.com/suitecrm/SuiteCRM-Core/pulls[Open a Pull Request]
+
+To report a security issue, please follow our link:../../../../community/security-policy[Security Policy].
+
+'''
+
 == 8.10.2
 
 _Released 31st July 2026_
