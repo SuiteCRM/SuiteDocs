@@ -11,6 +11,41 @@ aliases:
 :icons: font
 :imagesdir: /images/en/8.x/admin/release
 
+== 8.10.4
+
+_Released 18th December 2026_
+
+=== icon:box-open[] Assets
+
+* https://github.com/SuiteCRM/SuiteCRM-Core/releases/tag/v8.10.4[GitHub — Download v8.10.4]
+* link:../../installation-guide/downloading-installing[SuiteCRM 8 Install Guide]
+* link:../../upgrading[SuiteCRM 8 Upgrade Guide]
+* https://sourceforge.net/projects/suitecrmtranslations/files/8.10/[Download the latest SuiteCRM 8 translations]
+
+===  icon:check[] Release Notes
+
+==== icon:bug[] Bug Fixes
+
+* https://github.com/SuiteCRM/SuiteCRM-Core/pull/1206[PR #1206] - Fix https://github.com/SuiteCRM/SuiteCRM-Core/issues/1200[#1200]: No activities visible anymore, after upgrade to 8.10.3
+* https://github.com/SuiteCRM/SuiteCRM-Core/pull/1207[PR #1207] - Fix https://github.com/SuiteCRM/SuiteCRM-Core/issues/1202[#1202]: Regular users lose saved filters, employee records and some subpanels after upgrade to 8.10.3
+
+=== icon:heart[] Community
+
+SuiteCRM is built with and for its community — thank you to everyone who reported issues, submitted feedback, and contributed code to this release.
+
+_Special thanks to the following contributors for their contributions to this release:_
+
+{{% ghcontributors BastianHammer TheGarious %}}
+
+Visit https://suitecrm.com/releases/[Releases] for the appropriate upgrade package for your installation.
+
+* *Found a Bug?* https://github.com/suitecrm/SuiteCRM-Core/issues[Submit an Issue]
+* *Want to contribute?* https://github.com/suitecrm/SuiteCRM-Core/pulls[Open a Pull Request]
+
+To report a security issue, please follow our link:../../../../community/security-policy[Security Policy].
+
+'''
+
 == 8.10.3
 
 _Released 15th December 2026_
